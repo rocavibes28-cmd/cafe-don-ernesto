@@ -226,6 +226,46 @@
   .disclaimer{font-size:.76rem;color:rgba(242,228,198,.5);margin-top:20px;line-height:1.6;}
 
   /* TIENDA */
+  /* EL CANCIONERO DE DON ERNESTO */
+  .lib-panel{margin-top:26px;padding-top:24px;border-top:1px dashed rgba(199,154,63,.35);}
+  .lib-panel h4{margin:0 0 6px;font-family:'Fraunces',serif;color:var(--gold-light);font-size:1.12rem;font-weight:600;}
+  .lib-panel > p{margin:0 0 16px;font-size:.88rem;color:rgba(242,228,198,.8);}
+  .lib-firma{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px;font-size:.86rem;color:rgba(242,228,198,.9);}
+  .lib-firma label{display:inline-flex;align-items:center;gap:6px;margin:0;color:inherit;font-size:inherit;letter-spacing:0;cursor:pointer;}
+  .lib-panel .approve-row{margin:14px 0;}
+  .lib-terms{margin:0 0 4px;font-size:.8rem;color:rgba(242,228,198,.75);background:var(--coffee-900);border:1px solid rgba(199,154,63,.22);border-radius:3px;padding:10px 14px;}
+  .lib-terms summary{cursor:pointer;color:var(--gold-light);font-weight:600;}
+  .lib-terms ol{margin:10px 0 4px;padding-left:20px;}
+  .lib-terms li{margin-bottom:6px;line-height:1.55;}
+  .lib-done{background:var(--coffee-900);border:1px solid var(--gold);border-radius:3px;padding:16px 18px;font-size:.88rem;color:var(--cream);}
+  .lib-done strong{color:var(--gold-light);}
+  .lib-done code{font-size:1rem;letter-spacing:.12em;background:var(--coffee-700);padding:2px 8px;border-radius:3px;color:var(--gold-light);}
+  .cancionero-section{background:linear-gradient(180deg,var(--coffee-900),#140a05);}
+  .canc-toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:30px;}
+  .canc-toolbar .chip-btn.active{background:var(--gold);color:var(--coffee-900);border-color:var(--gold);font-weight:600;}
+  .canc-toolbar select{background:var(--coffee-800);color:var(--cream);border:1px solid rgba(199,154,63,.4);border-radius:20px;padding:7px 14px;font-family:'Lora',serif;font-size:.78rem;}
+  .canc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:900px){.canc-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.canc-grid{grid-template-columns:1fr;}}
+  .canc-card{position:relative;text-align:left;background:var(--paper);color:var(--ink);border:1px solid rgba(122,42,55,.22);border-top:4px solid var(--accent2,var(--wine));border-radius:4px;padding:22px 22px 18px;cursor:pointer;font-family:'Lora',serif;transition:transform .2s,box-shadow .2s;box-shadow:0 12px 28px rgba(0,0,0,.3);display:flex;flex-direction:column;}
+  .canc-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.4);}
+  .canc-card.mood-romantico{--accent2:#7a2a37;} .canc-card.mood-nostalgico{--accent2:#3a4a63;} .canc-card.mood-alegre{--accent2:#a94f1c;}
+  .canc-card h3{margin:0 0 4px;font-size:1.12rem;color:var(--accent2,var(--wine));line-height:1.3;}
+  .canc-card .firma{font-size:.78rem;font-style:italic;color:#6b5a45;margin:0 0 12px;}
+  .canc-card .extracto{font-size:.9rem;line-height:1.6;margin:0 0 14px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+  .canc-card .pie{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:#6b5a45;}
+  .canc-card .tag{text-transform:uppercase;letter-spacing:.08em;font-size:.62rem;color:var(--accent2,var(--wine));font-weight:600;}
+  .canc-empty{text-align:center;color:rgba(242,228,198,.65);font-style:italic;grid-column:1/-1;padding:30px 0;}
+  .canc-more{text-align:center;margin-top:28px;}
+  .canc-modal{position:fixed;inset:0;background:rgba(10,5,2,.82);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
+  .canc-modal-inner{width:100%;max-width:600px;}
+  .canc-modal .bolero-card{margin-bottom:16px;}
+  .canc-modal .bolero-sig{text-align:center;}
+  .canc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .canc-actions .btn.dado{background:var(--wine);border-color:var(--wine);color:var(--cream);}
+  .canc-status{text-align:center;color:var(--gold-light);font-size:.8rem;min-height:1.2em;margin:10px 0 0;}
+  .canc-report{background:none;border:none;color:rgba(242,228,198,.55);font-size:.74rem;text-decoration:underline;cursor:pointer;font-family:'Lora',serif;display:block;margin:14px auto 0;}
+
   .shop-section{background:var(--coffee-900);}
   .shop-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
   @media (max-width:760px){.shop-row{grid-template-columns:repeat(2,1fr);}}
@@ -326,6 +366,7 @@
       <a href="#musica">Música</a>
       <a href="#artistas">Artistas</a>
       <a href="#tu-cancion">Tu Canción</a>
+      <a href="#cancionero">Cancionero</a>
       <a href="#tienda">Tienda</a>
     </nav>
   </div>
@@ -558,9 +599,79 @@
           <button class="btn btn-outline" type="button" onclick="resetWizard()">Empezar otro</button>
         </div>
         <p class="status-line" id="step3Status"></p>
+
+        <!-- GUARDAR EN EL CANCIONERO -->
+        <div class="lib-panel" id="libPanel">
+          <h4>📚 ¿Lo guardamos en El Cancionero de Don Ernesto?</h4>
+          <p>Si quieres, tu bolero puede quedarse en el Cancionero del Café para que otros visitantes lo lean y se emocionen con tu historia. Es opcional.</p>
+          <div id="libForm">
+            <label style="margin-bottom:8px;">¿Cómo quieres firmarlo?</label>
+            <div class="lib-firma">
+              <label id="libFirmaNombreLbl"><input type="radio" name="libFirma" value="nombre"> <span id="libFirmaNombreTxt">Con mi nombre</span></label>
+              <label><input type="radio" name="libFirma" value="iniciales"> <span id="libFirmaInicialesTxt">Con mis iniciales</span></label>
+              <label><input type="radio" name="libFirma" value="anonimo" checked> Anónimo</label>
+            </div>
+            <div class="approve-row" id="libDedicRow">
+              <input type="checkbox" id="libDedic">
+              <label for="libDedic">Mostrar también la dedicatoria. <em>(Va oculta por defecto para cuidar la privacidad de la persona a quien se la dedicaste.)</em></label>
+            </div>
+            <details class="lib-terms">
+              <summary>Leer los Términos del Cancionero</summary>
+              <ol>
+                <li>Guardar tu bolero en el Cancionero es voluntario. Se publica en esta página y cualquier visitante puede leerlo y compartirlo.</li>
+                <li>Confirmas que la historia es tuya (o que tienes permiso para contarla), que eres mayor de edad o cuentas con el permiso de tu madre, padre o tutor, y que el texto no incluye datos personales de otras personas.</li>
+                <li>Autorizas al Café de Don Ernesto y a sus artistas a usar tu Bolero Escrito de forma gratuita, en cualquier medio y sin límite de tiempo: publicarlo, adaptarlo, musicalizarlo, grabarlo, interpretarlo y difundirlo, también con fines comerciales, en la forma que el Café decida, sin que esto genere un pago para ti. El Café podrá mencionar la firma que elijas.</li>
+                <li>Antes de publicarse, cada bolero pasa por una revisión automática. No se publican textos con groserías, contenido sexual explícito, violencia o maltrato, odio, datos personales ni publicidad. El Café puede retirar cualquier bolero en cualquier momento.</li>
+                <li>Recibirás un código privado para borrar tu bolero del Cancionero cuando quieras. Borrarlo lo quita de esta página, pero no deshace los usos que el Café ya haya hecho antes con tu autorización.</li>
+              </ol>
+            </details>
+            <div class="approve-row">
+              <input type="checkbox" id="libTerms" onchange="document.getElementById('libSaveBtn').disabled = !this.checked">
+              <label for="libTerms">He leído y acepto los Términos del Cancionero.</label>
+            </div>
+            <button class="btn btn-solid" type="button" id="libSaveBtn" disabled onclick="guardarEnCancionero()">Guardar en el Cancionero</button>
+          </div>
+          <p class="status-line" id="libStatus"></p>
+          <div class="lib-done hidden" id="libDone"></div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- EL CANCIONERO DE DON ERNESTO -->
+  <section id="cancionero" class="cancionero-section">
+    <div class="wrap">
+      <div class="song-intro reveal">
+        <h2>El Cancionero de Don Ernesto</h2>
+        <p>Boleros nacidos de historias reales, que sus autores quisieron compartir. Pasa, elige uno y léelo despacio, como se toma un buen café.</p>
+      </div>
+      <div class="canc-toolbar" id="cancToolbar">
+        <button class="chip-btn active" type="button" data-animo="">Todos</button>
+        <button class="chip-btn" type="button" data-animo="romantico">Románticos</button>
+        <button class="chip-btn" type="button" data-animo="nostalgico">Nostálgicos</button>
+        <button class="chip-btn" type="button" data-animo="alegre">Alegres</button>
+        <select id="cancOrden" aria-label="Ordenar boleros">
+          <option value="recientes">Más recientes</option>
+          <option value="queridos">Más queridos</option>
+        </select>
+      </div>
+      <div class="canc-grid" id="cancGrid"><p class="canc-empty">Abriendo el Cancionero…</p></div>
+      <div class="canc-more hidden" id="cancMore"><button class="btn btn-outline" type="button" onclick="cargarCancionero(false)">Ver más boleros</button></div>
+    </div>
+  </section>
+
+  <div class="canc-modal hidden" id="cancModal" role="dialog" aria-modal="true" aria-label="Bolero del Cancionero">
+    <div class="canc-modal-inner">
+      <div class="bolero-card" id="cancModalCard"></div>
+      <div class="canc-actions">
+        <button class="btn btn-solid" type="button" id="cancHeart" onclick="darCorazon()">❤️ Me llegó al corazón</button>
+        <button class="btn btn-outline" type="button" onclick="compartirBoleroCancionero()">Compartir</button>
+        <button class="btn btn-outline" type="button" onclick="cerrarCancionero()">Cerrar</button>
+      </div>
+      <p class="canc-status" id="cancModalStatus"></p>
+      <button class="canc-report" type="button" onclick="reportarBolero()">Reportar este bolero</button>
+    </div>
+  </div>
 
   <!-- TIENDA -->
   <section id="tienda" class="shop-section">
@@ -1104,6 +1215,8 @@ No reproduzcas letras de canciones existentes. No inventes datos personales que 
     window._finalBoleroHtml = card.innerHTML;
     window._finalBoleroTitle = parsed.title;
     window._finalBoleroMood = mood;
+    window._finalBoleroData = { titulo: parsed.title, dedicatoria: parsed.dedic, letra: parsed.body, animo: mood };
+    prepararPanelCancionero();
     const waText = `${parsed.title}\n${parsed.dedic ? parsed.dedic + '\n' : ''}\n${parsed.body}\n\n— Café de Don Ernesto\nhttps://cafededonernesto-bnu.pages.dev`;
     document.getElementById('shareWhatsappLink').href = 'https://wa.me/?text=' + encodeURIComponent(waText);
     document.getElementById('step3Status').textContent = '';
@@ -1185,8 +1298,228 @@ No reproduzcas letras de canciones existentes. No inventes datos personales que 
     document.getElementById('storyText').value='';
     document.getElementById('approveCheck').checked = false;
     document.getElementById('createBtn').disabled = true;
+    window._finalBoleroData = null;
     setStep(1);
   }
+
+  // ---------- EL CANCIONERO DE DON ERNESTO ----------
+  // Biblioteca pública de boleros. El servidor (functions/api/cancionero.js)
+  // revisa cada bolero automáticamente antes de publicarlo.
+  const CANC_TERMINOS = '2026-12-13';
+  const CANC_URL = 'https://cafededonernesto-bnu.pages.dev/';
+
+  function inicialesDe(nombre){
+    return nombre.split(/\s+/).filter(Boolean).map(p => p[0].toUpperCase() + '.').join(' ');
+  }
+
+  function prepararPanelCancionero(){
+    const nombre = (boleroInputs.name || '').trim();
+    document.getElementById('libFirmaNombreLbl').classList.toggle('hidden', !nombre);
+    document.getElementById('libFirmaNombreTxt').textContent = nombre ? 'Como “' + nombre + '”' : 'Con mi nombre';
+    document.getElementById('libFirmaInicialesTxt').textContent = nombre ? 'Como “' + inicialesDe(nombre) + '”' : 'Con mis iniciales';
+    document.querySelector('input[name="libFirma"][value="iniciales"]').parentElement.classList.toggle('hidden', !nombre);
+    document.querySelector('input[name="libFirma"][value="anonimo"]').checked = true;
+    const d = window._finalBoleroData || {};
+    document.getElementById('libDedicRow').classList.toggle('hidden', !d.dedicatoria);
+    document.getElementById('libDedic').checked = false;
+    document.getElementById('libTerms').checked = false;
+    document.getElementById('libSaveBtn').disabled = true;
+    document.getElementById('libForm').classList.remove('hidden');
+    document.getElementById('libDone').classList.add('hidden');
+    document.getElementById('libStatus').textContent = '';
+  }
+
+  async function guardarEnCancionero(){
+    const d = window._finalBoleroData;
+    if(!d) return;
+    const status = document.getElementById('libStatus');
+    const btn = document.getElementById('libSaveBtn');
+    const tipo = (document.querySelector('input[name="libFirma"]:checked') || {}).value || 'anonimo';
+    const nombre = (boleroInputs.name || '').trim();
+    const firma = tipo === 'nombre' && nombre ? nombre : tipo === 'iniciales' && nombre ? inicialesDe(nombre) : 'Anónimo';
+    btn.disabled = true;
+    status.textContent = 'Don Ernesto está leyendo tu bolero antes de guardarlo…';
+    try{
+      const res = await fetch('/api/cancionero', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          accion:'guardar', titulo:d.titulo, dedicatoria:d.dedicatoria, letra:d.letra, animo:d.animo, firma,
+          mostrarDedicatoria: document.getElementById('libDedic').checked,
+          aceptaTerminos: document.getElementById('libTerms').checked, versionTerminos: CANC_TERMINOS
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if(!res.ok || !data.ok){ throw new Error(data.error || 'No se pudo guardar tu bolero. Intenta de nuevo.'); }
+      status.textContent = '';
+      document.getElementById('libForm').classList.add('hidden');
+      const enlace = CANC_URL + '#bolero-' + data.slug;
+      const done = document.getElementById('libDone');
+      done.innerHTML =
+        '<p style="margin:0 0 10px;"><strong>¡Listo! Tu bolero ya vive en El Cancionero de Don Ernesto.</strong></p>' +
+        '<p style="margin:0 0 10px;">Enlace para compartirlo: <a href="#bolero-' + data.slug + '" style="color:var(--gold-light);">' + escapeHtml(enlace) + '</a></p>' +
+        '<p style="margin:0;">Tu código para borrarlo cuando quieras: <code>' + escapeHtml(data.codigoBorrar) + '</code><br>' +
+        '<em>Guárdalo (anótalo o toma una captura): sin este código no se puede borrar.</em> Para borrarlo, abre tu bolero en el Cancionero y usa “Reportar” → escribe <em>borrar</em> y tu código.</p>';
+      done.classList.remove('hidden');
+      try{ localStorage.setItem('cdd_borrar_' + data.slug, data.codigoBorrar); }catch(e){}
+      cargarCancionero(true);
+    }catch(err){
+      status.textContent = err.message;
+      btn.disabled = !document.getElementById('libTerms').checked;
+    }
+  }
+
+  let cancPagina = 1, cancAnimo = '', cancActual = null;
+  const ANIMO_NOMBRE = { romantico:'Romántico', nostalgico:'Nostálgico', alegre:'Alegre' };
+
+  function primeraEstrofa(letra){
+    return (letra || '').split(/\n\s*\n/)[0] || '';
+  }
+
+  async function cargarCancionero(reiniciar){
+    const grid = document.getElementById('cancGrid');
+    const more = document.getElementById('cancMore');
+    if(reiniciar){ cancPagina = 1; }
+    const orden = document.getElementById('cancOrden').value;
+    try{
+      const res = await fetch('/api/cancionero?pagina=' + cancPagina + '&orden=' + orden + (cancAnimo ? '&animo=' + cancAnimo : ''));
+      const data = await res.json().catch(() => ({}));
+      if(!res.ok){ throw new Error(data.error || 'No se pudo abrir el Cancionero.'); }
+      const tarjetas = (data.boleros || []).map(b =>
+        '<button type="button" class="canc-card mood-' + escapeHtml(b.animo) + '" data-slug="' + escapeHtml(b.slug) + '">' +
+          '<h3>' + escapeHtml(b.titulo) + '</h3>' +
+          '<p class="firma">por ' + escapeHtml(b.firma) + '</p>' +
+          '<p class="extracto">' + escapeHtml(primeraEstrofa(b.letra)) + '</p>' +
+          '<span class="pie"><span class="tag">' + (ANIMO_NOMBRE[b.animo] || '') + '</span><span>❤️ ' + (b.corazones || 0) + '</span></span>' +
+        '</button>').join('');
+      if(reiniciar || cancPagina === 1){
+        grid.innerHTML = tarjetas || '<p class="canc-empty">Todavía no hay boleros aquí. ¡El tuyo puede ser el primero! Escríbelo con Don Ernesto en “Tu Canción”.</p>';
+      } else {
+        grid.insertAdjacentHTML('beforeend', tarjetas);
+      }
+      (data.boleros || []).forEach(b => { cancCache[b.slug] = b; });
+      grid.querySelectorAll('.canc-card').forEach(el => { el.onclick = () => abrirBoleroCancionero(el.dataset.slug); });
+      more.classList.toggle('hidden', !data.hayMas);
+      if(data.hayMas) cancPagina++;
+    }catch(err){
+      if(reiniciar || cancPagina === 1) grid.innerHTML = '<p class="canc-empty">' + escapeHtml(err.message) + '</p>';
+    }
+  }
+  const cancCache = {};
+
+  function tarjetaBoleroHtml(b){
+    const glyphs = MOOD_GLYPHS[b.animo] || MOOD_GLYPHS.romantico;
+    const fecha = b.creado_en ? new Date(b.creado_en.replace(' ', 'T') + 'Z').toLocaleDateString('es', {day:'numeric', month:'long', year:'numeric'}) : '';
+    return `<span class="bolero-corner tl"></span><span class="bolero-corner tr"></span><span class="bolero-corner bl"></span><span class="bolero-corner br"></span>` +
+      `<div class="bolero-ornament"><span>${glyphs.top}</span></div>` +
+      `<h3>${escapeHtml(b.titulo)}</h3>` +
+      (b.dedicatoria ? `<p class="dedic">${escapeHtml(b.dedicatoria)}</p>` : '') +
+      `<div class="bolero-divider"><span>${glyphs.mid}</span></div>` +
+      renderPoemHtml(b.letra, glyphs) +
+      `<p class="bolero-sig">— ${escapeHtml(b.firma)} · El Cancionero de Don Ernesto${fecha ? ' · ' + fecha : ''}</p>`;
+  }
+
+  async function abrirBoleroCancionero(slug){
+    let b = cancCache[slug];
+    if(!b){
+      try{
+        const res = await fetch('/api/cancionero?b=' + encodeURIComponent(slug));
+        const data = await res.json();
+        if(!res.ok) throw new Error(data.error);
+        b = data.bolero; cancCache[slug] = b;
+      }catch(err){ alert(err.message || 'Este bolero ya no está en el Cancionero.'); return; }
+    }
+    cancActual = b;
+    const card = document.getElementById('cancModalCard');
+    card.className = 'bolero-card mood-' + (b.animo || 'romantico');
+    card.innerHTML = tarjetaBoleroHtml(b);
+    const yaDio = localStorage.getItem('cdd_corazon_' + slug);
+    const heart = document.getElementById('cancHeart');
+    heart.classList.toggle('dado', !!yaDio);
+    heart.textContent = (yaDio ? '❤️ Te llegó al corazón · ' : '❤️ Me llegó al corazón · ') + (b.corazones || 0);
+    document.getElementById('cancModalStatus').textContent = '';
+    document.getElementById('cancModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if(location.hash !== '#bolero-' + slug) history.replaceState(null, '', '#bolero-' + slug);
+  }
+
+  function cerrarCancionero(){
+    document.getElementById('cancModal').classList.add('hidden');
+    document.body.style.overflow = '';
+    if(location.hash.startsWith('#bolero-')) history.replaceState(null, '', '#cancionero');
+  }
+
+  async function darCorazon(){
+    if(!cancActual) return;
+    const slug = cancActual.slug;
+    if(localStorage.getItem('cdd_corazon_' + slug)) return;
+    try{
+      const res = await fetch('/api/cancionero', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accion:'corazon', slug }) });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error);
+      localStorage.setItem('cdd_corazon_' + slug, '1');
+      cancActual.corazones = data.corazones;
+      const heart = document.getElementById('cancHeart');
+      heart.classList.add('dado');
+      heart.textContent = '❤️ Te llegó al corazón · ' + data.corazones;
+      const tarjeta = document.querySelector('.canc-card[data-slug="' + slug + '"] .pie span:last-child');
+      if(tarjeta) tarjeta.textContent = '❤️ ' + data.corazones;
+    }catch(err){ document.getElementById('cancModalStatus').textContent = err.message || 'No se pudo marcar. Intenta de nuevo.'; }
+  }
+
+  async function compartirBoleroCancionero(){
+    if(!cancActual) return;
+    const enlace = CANC_URL + '#bolero-' + cancActual.slug;
+    const texto = cancActual.titulo + ' — un bolero del Cancionero de Don Ernesto';
+    if(navigator.share){
+      try{ await navigator.share({ title: cancActual.titulo, text: texto, url: enlace }); return; }catch(e){ if(e.name === 'AbortError') return; }
+    }
+    try{
+      await navigator.clipboard.writeText(enlace);
+      document.getElementById('cancModalStatus').textContent = 'Enlace copiado. ¡Pégalo donde quieras compartirlo!';
+    }catch(e){
+      window.open('https://wa.me/?text=' + encodeURIComponent(texto + '\n' + enlace), '_blank', 'noopener');
+    }
+  }
+
+  async function reportarBolero(){
+    if(!cancActual) return;
+    const slug = cancActual.slug;
+    const guardado = localStorage.getItem('cdd_borrar_' + slug) || '';
+    const motivo = prompt('¿Por qué quieres reportar este bolero?\n\n(Si eres el autor y quieres borrarlo, escribe: borrar TU-CÓDIGO)', guardado ? 'borrar ' + guardado : '');
+    if(motivo === null || !motivo.trim()) return;
+    const m = motivo.trim().match(/^borrar\s+([a-z0-9]+)$/i);
+    try{
+      const res = await fetch('/api/cancionero', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(m ? { accion:'borrar', slug, codigo:m[1].toLowerCase() } : { accion:'reportar', slug, motivo }) });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error);
+      if(m){
+        localStorage.removeItem('cdd_borrar_' + slug);
+        delete cancCache[slug];
+        cerrarCancionero();
+        cargarCancionero(true);
+        alert('Tu bolero fue borrado del Cancionero.');
+      } else {
+        document.getElementById('cancModalStatus').textContent = 'Gracias. El Café revisará este bolero.';
+      }
+    }catch(err){ document.getElementById('cancModalStatus').textContent = err.message || 'No se pudo enviar. Intenta de nuevo.'; }
+  }
+
+  document.querySelectorAll('#cancToolbar [data-animo]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#cancToolbar [data-animo]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    cancAnimo = b.dataset.animo;
+    cargarCancionero(true);
+  }));
+  document.getElementById('cancOrden').addEventListener('change', () => cargarCancionero(true));
+  document.getElementById('cancModal').addEventListener('click', e => { if(e.target.id === 'cancModal') cerrarCancionero(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !document.getElementById('cancModal').classList.contains('hidden')) cerrarCancionero(); });
+  function abrirDesdeEnlace(){
+    const m = location.hash.match(/^#bolero-([a-z0-9]+)$/);
+    if(m) abrirBoleroCancionero(m[1]);
+  }
+  window.addEventListener('hashchange', abrirDesdeEnlace);
+  document.addEventListener('DOMContentLoaded', () => { cargarCancionero(true); abrirDesdeEnlace(); });
 
   function escapeHtml(str){
     const d = document.createElement('div');
