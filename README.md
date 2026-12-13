@@ -18,7 +18,7 @@ del universo *Boleros en la Sangre* (RocaVibes) y convertir tu propia historia e
 | **Música** | Muestra las canciones de las playlists de YouTube (una playlist = un álbum), con un buscador por momento o emoción. |
 | **Artistas** | Valery Luna, Trío Nostalgia y un lugar reservado para la próxima voz. |
 | **¿Cómo te sientes hoy?** | Eliges un estado de ánimo y Don Ernesto te responde. |
-| **Conversa con Don Ernesto** | Chat con Don Ernesto, un viejo sabio que escucha, aconseja en positivo, da ánimo y consuelo, y responde preguntas de los visitantes. |
+| **Conversa con Don Ernesto** | Chat con Don Ernesto, el barista sabio y de experiencia del Café: escucha, aconseja en positivo, da ánimo y consuelo, responde preguntas y enseña a preparar cafés y tragos caribeños. |
 | **Tu Canción** | Cuentas tu historia, la IA escribe un borrador de bolero, lo ajustas y descargas o compartes por WhatsApp tu "Bolero Escrito". |
 | **Tienda / Club / Salón** | Fase 2: todavía en preparación ("Pronto"). |
 
@@ -93,7 +93,7 @@ Edita el texto `DON_ERNESTO_SYSTEM` en `functions/api/bolero.js`.
 ### Cambiar cómo conversa Don Ernesto
 
 Edita el texto `DON_ERNESTO_CONVERSA` en `functions/api/conversar.js` (personalidad,
-largo de las respuestas, qué temas evita). El saludo inicial y las sugerencias rápidas
+su oficio de barista, largo de las respuestas, qué temas evita). El saludo inicial y las sugerencias rápidas
 están en `index.html` (busca `CHAT_SALUDO` y `chatChips`). Cada visitante puede enviar
 hasta `MAX_CHAT_MENSAJES` mensajes por visita (hoy: 20).
 

@@ -469,21 +469,21 @@
           <img src="hero-don-ernesto.png" alt="Don Ernesto">
           <div>
             <h3>Conversa con Don Ernesto</h3>
-            <p>Cuéntale lo que traes en el corazón o hazle una pregunta.</p>
+            <p>El barista del Café: cuéntale lo que traes en el corazón, pídele un consejo o una receta.</p>
           </div>
         </div>
         <div class="chat-log" id="chatLog" aria-live="polite"></div>
         <div class="chat-chips" id="chatChips">
           <button class="chip-btn" type="button" data-q="Don Ernesto, necesito un consejo.">Necesito un consejo</button>
           <button class="chip-btn" type="button" data-q="Hoy no tengo un buen día.">Hoy no tengo un buen día</button>
-          <button class="chip-btn" type="button" data-q="¿Qué ha aprendido usted de la vida?">¿Qué ha aprendido de la vida?</button>
-          <button class="chip-btn" type="button" data-q="Cuénteme, ¿qué tiene de especial el bolero?">¿Qué tiene de especial el bolero?</button>
+          <button class="chip-btn" type="button" data-q="Don Ernesto, ¿cómo preparo un buen café en casa?">¿Cómo preparo un buen café?</button>
+          <button class="chip-btn" type="button" data-q="Recomiéndeme un trago caribeño y cómo prepararlo.">Recomiéndame un trago caribeño</button>
         </div>
         <form class="chat-form" id="chatForm" autocomplete="off">
           <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Escríbele aquí…" aria-label="Tu mensaje para Don Ernesto"></textarea>
           <button class="btn btn-solid" type="submit" id="chatSend">Enviar</button>
         </form>
-        <p class="chat-note" id="chatNote">Don Ernesto conversa como anfitrión y amigo, no como profesional de salud — no sustituye ayuda médica, psicológica ni servicios de emergencia. Si estás en peligro, busca ayuda de inmediato.</p>
+        <p class="chat-note" id="chatNote">Don Ernesto conversa como anfitrión y amigo, no como profesional de salud — no sustituye ayuda médica, psicológica ni servicios de emergencia. Si estás en peligro, busca ayuda de inmediato. Si tomas alcohol, hazlo con moderación y nunca si vas a manejar.</p>
       </div>
     </div>
   </section>
@@ -681,7 +681,7 @@
   // ---------- CONVERSA CON DON ERNESTO ----------
   // La conversación se guarda solo en esta pestaña (sessionStorage) y se envía
   // a /api/conversar (functions/api/conversar.js), donde vive la personalidad.
-  const CHAT_SALUDO = 'Pasa, siéntate, que el café está recién hecho. Aquí no hay prisa: cuéntame qué traes en el corazón, o pregúntame lo que quieras. A mis años, algo he aprendido de la vida.';
+  const CHAT_SALUDO = 'Pasa, siéntate en la barra, que el café está recién hecho. Aquí no hay prisa: cuéntame qué traes en el corazón, pídeme un consejo, o pregúntame cómo preparar un buen café o un trago caribeño. En tantos años detrás de esta barra, algo he aprendido.';
   const MAX_CHAT_MENSAJES = 20;   // mensajes por visita (control de costos)
   const chatLog = document.getElementById('chatLog');
   const chatForm = document.getElementById('chatForm');
