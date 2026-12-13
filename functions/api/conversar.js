@@ -89,15 +89,13 @@ export async function onRequestPost(context) {
         'content-type': 'application/json',
         'x-api-key': env.ANTHROPIC_API_KEY,
         'anthropic-version': '2026-10-21',
-        // Si el modelo principal declina, la API reintenta sola con otro modelo.
-        'anthropic-beta': 'server-side-fallback-2026-07-01',
       },
       body: JSON.stringify({
-        model: 'claude-opus-5-5',
+        // Haiku 5.5: rápido y económico, ideal para una charla de barra.
+        model: 'claude-haiku-5-5',
         max_tokens: MAX_TOKENS_RESPUESTA,
-        // Charla de barra: respuestas rápidas, sin pensar de más.
+        // Respuestas rápidas, sin pensar de más.
         output_config: { effort: 'low' },
-        fallbacks: 'default',
         system: DON_ERNESTO_CONVERSA,
         messages,
       }),
