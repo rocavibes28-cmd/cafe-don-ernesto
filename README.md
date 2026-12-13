@@ -1,0 +1,127 @@
+# ☕ Café de Don Ernesto
+
+**"Llevamos los boleros en la sangre."**
+
+Un café virtual dedicado al bolero: un lugar para escuchar música, conocer a los artistas
+del universo *Boleros en la Sangre* (RocaVibes) y convertir tu propia historia en un
+**Bolero Escrito**, con la ayuda de Don Ernesto, el anfitrión del Café.
+
+🌐 **Página publicada:** https://cafededonernesto-bnu.pages.dev
+
+---
+
+## Qué hay en la página
+
+| Sección | Qué hace |
+|---|---|
+| **El Café** | Presenta a Don Ernesto, el anfitrión. |
+| **Música** | Muestra las canciones de las playlists de YouTube (una playlist = un álbum), con un buscador por momento o emoción. |
+| **Artistas** | Valery Luna, Trío Nostalgia y un lugar reservado para la próxima voz. |
+| **¿Cómo te sientes hoy?** | Eliges un estado de ánimo y Don Ernesto te responde. |
+| **Tu Canción** | Cuentas tu historia, la IA escribe un borrador de bolero, lo ajustas y descargas o compartes por WhatsApp tu "Bolero Escrito". |
+| **Tienda / Club / Salón** | Fase 2: todavía en preparación ("Pronto"). |
+
+---
+
+## Archivos del proyecto
+
+```
+index.html                 → Toda la página: diseño, textos y funcionamiento.
+hero-don-ernesto.png       → Imagen principal de Don Ernesto.
+functions/api/bolero.js    → Servidor: escribe los boleros con la IA de Claude (Anthropic).
+functions/api/youtube.js   → Servidor: lee las canciones de las playlists de YouTube.
+```
+
+Los archivos de `functions/` corren en el servidor de Cloudflare, no en el navegador.
+Por eso ahí viven las llamadas que usan claves secretas.
+
+---
+
+## Cómo se publica
+
+1. El código vive en **GitHub**: `rocavibes28-cmd/cafe-don-ernesto`.
+2. El proyecto **cafededonernesto** de **Cloudflare Pages** está conectado a este repositorio.
+3. **Cada cambio que se guarda en la rama `main` se publica solo** en 1–2 minutos.
+   Otras ramas crean una versión de prueba ("Preview") sin tocar la página real.
+
+> ⚠️ Hay otros proyectos viejos en Cloudflare (`cafe-de-don-ernesto`, `cafedonernesto2`,
+> `cde`, el Worker `don-ernesto`…). Son versiones anteriores y **no** son la página actual.
+> La página real es la que termina en **`-bnu.pages.dev`**.
+
+---
+
+## Claves secretas (nunca en el código)
+
+Se guardan en **Cloudflare → Workers & Pages → cafededonernesto → Settings →
+Variables and secrets**, como tipo **Secret**:
+
+| Nombre | Para qué sirve | Dónde se crea |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Que Don Ernesto escriba los boleros. | console.anthropic.com |
+| `YOUTUBE_API_KEY` | Leer las canciones de YouTube. Restringida solo a *YouTube Data API v3*. | console.cloud.google.com → APIs & Services → Credentials |
+
+**Importante:**
+- **Nunca** pegues una clave en `index.html` ni en ningún archivo: este repositorio es público.
+- Después de cambiar una clave en Cloudflare, hay que **volver a publicar** (guardar
+  cualquier cambio en `main`, o en Cloudflare: Deployments → "…" → *Retry deployment*)
+  para que la nueva clave se use.
+
+---
+
+## Tareas comunes
+
+### Agregar un álbum a "Música"
+
+1. En YouTube, crea una playlist con las canciones del álbum.
+2. Copia el código que aparece después de `list=` en el enlace de la playlist.
+3. En `index.html`, busca `const ALBUMES = [` y agrega una línea como esta:
+
+   ```js
+   { artista:'Valery Luna', album:'Nombre del álbum', playlist:'CÓDIGO_DE_LA_PLAYLIST', tema:'amor, nostalgia, despedida' },
+   ```
+
+   (`tema` son palabras sueltas para que el buscador encuentre el álbum).
+4. Guarda el cambio (*Commit changes*). Las canciones que agregues después a esa
+   playlist aparecen solas, sin tocar el código.
+
+### Cambiar la personalidad de Don Ernesto en "Tu Canción"
+
+Edita el texto `DON_ERNESTO_SYSTEM` en `functions/api/bolero.js`.
+
+### Cambiar cuántos boleros puede pedir cada visitante
+
+En `index.html`, `MAX_CALLS_PER_SESSION` (hoy: 5 por visita, contando el borrador y
+cada ajuste). En `functions/api/bolero.js` están los demás límites de costo
+(`MAX_TURNOS`, `MAX_CARACTERES_MSG`, `MAX_TOKENS_RESPUESTA`).
+
+---
+
+## Probar en tu computadora (opcional)
+
+Con [Node.js](https://nodejs.org) instalado, desde la carpeta del proyecto:
+
+```bash
+npx wrangler pages dev .
+```
+
+Para que funcionen los boleros y la música, crea un archivo `.dev.vars` (no se sube a
+GitHub) con las claves:
+
+```
+ANTHROPIC_API_KEY=tu-clave
+YOUTUBE_API_KEY=tu-clave
+```
+
+---
+
+## Pendiente / Fase 2
+
+- [ ] Agregar más álbumes a "Música" (Alma de Fuego, Euforia, Con Alma Latina…).
+- [ ] Conectar el formulario del **Club** a un lugar real donde guardar los correos.
+- [ ] Abrir la **Tienda** (café de la casa, tazas, ropa, regalos).
+- [ ] Crear el **Salón del Café** (conversación entre visitantes).
+- [ ] Límite más firme de boleros por persona (hoy se reinicia al abrir otra pestaña).
+
+---
+
+*Café de Don Ernesto — el universo musical de Boleros en la Sangre · RocaVibes*

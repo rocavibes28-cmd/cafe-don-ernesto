@@ -1,0 +1,8 @@
+# Claves locales para pruebas: NUNCA subir a GitHub
+.dev.vars
+.env
+
+# Archivos de herramientas
+node_modules/
+.wrangler/
+.DS_Store
