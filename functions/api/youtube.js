@@ -33,7 +33,7 @@ export async function onRequestGet(context) {
 
   const ytUrl = 'https://www.googleapis.com/youtube/v3/playlistItems'
     + `?part=snippet&maxResults=50&playlistId=${encodeURIComponent(playlist)}`
-    + `&key=${encodeURIComponent(env.YOUTUBE_API_KEY)}`;
+    + `&key=${encodeURIComponent(String(env.YOUTUBE_API_KEY).trim().replace(/^["']|["']$/g, ""))}`;
 
   const ytRes = await fetch(ytUrl);
   if (!ytRes.ok) {
@@ -43,7 +43,7 @@ export async function onRequestGet(context) {
       || (err.details && err.details[0] && err.details[0].reason) || '';
     console.error('Error de YouTube:', ytRes.status, motivo, err.message || '');
     // Solo devolvemos el código y el motivo (nunca la clave) para poder diagnosticar.
-    return json({ error: 'No se pudieron leer las canciones.', youtube: { status: ytRes.status, motivo } }, 502);
+    return json({ error: 'No se pudieron leer las canciones.', youtube: { status: ytRes.status, motivo, mensaje: err.message || '' } }, 502);
   }
 
   const data = await ytRes.json();
