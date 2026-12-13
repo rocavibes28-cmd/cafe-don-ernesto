@@ -699,29 +699,14 @@ No reproduzcas letras de canciones existentes. No inventes datos personales que 
     { artista:'Valery Luna', album:'Café Nostalgia', playlist:'PLKP-n_WdLlpY', tema:'amor, experiencias amorosas, café' },
   ];
 
-  // Pega aquí tu clave de YouTube Data API v3 (ver instrucciones que
-  // Claude te dio). Sin esto, el catálogo no puede leer las canciones.
-  const YOUTUBE_API_KEY = 'AIzaSyCXD9R9dFZr4JWZLDcUrD5-vtn51HdoAkk';
-
+  // La clave de YouTube ya NO va aquí: vive como secreto en Cloudflare
+  // (YOUTUBE_API_KEY) y la usa functions/api/youtube.js. La página solo
+  // le pide las canciones de cada playlist a ese intermediario.
   async function fetchPlaylistItems(playlistId){
-    const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${encodeURIComponent(playlistId)}&key=${YOUTUBE_API_KEY}`;
-    const res = await fetch(url);
+    const res = await fetch(`/api/youtube?playlist=${encodeURIComponent(playlistId)}`);
     if(!res.ok) throw new Error('yt-fetch-failed');
     const data = await res.json();
-    const vistos = new Set();
-    return (data.items || [])
-      .filter(it => it.snippet && it.snippet.resourceId && it.snippet.resourceId.videoId)
-      .filter(it => {
-        const id = it.snippet.resourceId.videoId;
-        if(vistos.has(id)) return false; // evita videos repetidos en la lista
-        vistos.add(id);
-        return true;
-      })
-      .map(it => ({
-        titulo: it.snippet.title,
-        videoId: it.snippet.resourceId.videoId,
-        miniatura: ((it.snippet.thumbnails && (it.snippet.thumbnails.medium || it.snippet.thumbnails.default)) || {}).url || ''
-      }));
+    return data.canciones || [];
   }
 
   function albumTracksHtml(a, canciones){
