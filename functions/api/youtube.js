@@ -37,8 +37,13 @@ export async function onRequestGet(context) {
 
   const ytRes = await fetch(ytUrl);
   if (!ytRes.ok) {
-    console.error('Error de YouTube:', ytRes.status, await ytRes.text().catch(() => ''));
-    return json({ error: 'No se pudieron leer las canciones.' }, 502);
+    const detalle = await ytRes.json().catch(() => ({}));
+    const err = detalle.error || {};
+    const motivo = (err.errors && err.errors[0] && err.errors[0].reason)
+      || (err.details && err.details[0] && err.details[0].reason) || '';
+    console.error('Error de YouTube:', ytRes.status, motivo, err.message || '');
+    // Solo devolvemos el código y el motivo (nunca la clave) para poder diagnosticar.
+    return json({ error: 'No se pudieron leer las canciones.', youtube: { status: ytRes.status, motivo } }, 502);
   }
 
   const data = await ytRes.json();
