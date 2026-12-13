@@ -157,6 +157,29 @@
   .postcard .hint{color:#6b5a45;font-style:italic;}
   .postcard .to-song{font-size:.82rem;color:var(--wine);text-decoration:underline;font-weight:600;}
 
+  /* CONVERSA CON DON ERNESTO */
+  .postcard .to-chat{font-size:.82rem;color:var(--wine);text-decoration:underline;font-weight:600;margin-left:14px;}
+  .chat-box{max-width:640px;margin:44px auto 0;background:var(--coffee-800);border:1px solid rgba(199,154,63,.28);border-radius:4px;box-shadow:0 22px 54px rgba(0,0,0,.35);overflow:hidden;}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid rgba(199,154,63,.2);}
+  .chat-head img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:70% 25%;border:2px solid var(--gold);flex:none;}
+  .chat-head h3{margin:0;font-family:'Fraunces',serif;font-size:1.08rem;color:var(--gold-light);font-weight:600;}
+  .chat-head p{margin:0;font-size:.78rem;color:rgba(242,228,198,.65);}
+  .chat-log{height:380px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;}
+  .chat-msg{max-width:85%;padding:12px 16px;border-radius:2px;font-size:.96rem;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;}
+  .chat-msg.de{align-self:flex-start;background:var(--paper);color:var(--ink);border-left:3px solid var(--wine);}
+  .chat-msg.de .who{display:block;font-family:'Fraunces',serif;font-style:italic;color:var(--wine);font-size:.8rem;margin-bottom:4px;}
+  .chat-msg.yo{align-self:flex-end;background:var(--coffee-600);color:var(--cream);border-right:3px solid var(--gold);}
+  .chat-msg.pensando{font-style:italic;color:#6b5a45;}
+  .chat-msg.pensando .dots::after{content:'';animation:chatDots 1.4s steps(4,end) infinite;}
+  @keyframes chatDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px;}
+  .chat-form{display:flex;gap:10px;padding:14px 22px 18px;border-top:1px solid rgba(199,154,63,.2);align-items:flex-end;}
+  .chat-form textarea{flex:1;resize:none;min-height:46px;max-height:140px;padding:11px 14px;border-radius:2px;border:1px solid rgba(199,154,63,.35);background:var(--coffee-900);color:var(--cream);font-family:'Lora',serif;font-size:.95rem;line-height:1.5;}
+  .chat-form textarea:focus{outline:none;border-color:var(--gold);}
+  .chat-form .btn{flex:none;}
+  .chat-note{margin:0;padding:0 22px 16px;font-size:.72rem;color:rgba(242,228,198,.55);}
+  @media (max-width:560px){.chat-form .btn{padding:12px 16px;font-size:.78rem;} .chat-form textarea{font-size:.9rem;} .chat-log{height:340px;padding:16px;} .chat-form,.chat-chips,.chat-note{padding-left:16px;padding-right:16px;} .chat-msg{max-width:92%;}}
+
   /* TU CANCIÓN — WIZARD */
   .song-section{background:var(--coffee-800);}
   .song-intro{max-width:600px;margin:0 auto 40px;text-align:center;}
@@ -437,6 +460,30 @@
         </div>
         <p class="msg hint" id="postcardText">Elige cómo te sientes y Don Ernesto te dirá algo al oído.</p>
         <a href="#tu-cancion" class="to-song hidden" id="postcardToSong">Ir a "Tu Canción" →</a>
+        <a href="#conversa" class="to-chat hidden" id="postcardToChat">Seguir conversando con Don Ernesto →</a>
+      </div>
+
+      <!-- CONVERSA CON DON ERNESTO -->
+      <div class="chat-box reveal" id="conversa">
+        <div class="chat-head">
+          <img src="hero-don-ernesto.png" alt="Don Ernesto">
+          <div>
+            <h3>Conversa con Don Ernesto</h3>
+            <p>Cuéntale lo que traes en el corazón o hazle una pregunta.</p>
+          </div>
+        </div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-chips" id="chatChips">
+          <button class="chip-btn" type="button" data-q="Don Ernesto, necesito un consejo.">Necesito un consejo</button>
+          <button class="chip-btn" type="button" data-q="Hoy no tengo un buen día.">Hoy no tengo un buen día</button>
+          <button class="chip-btn" type="button" data-q="¿Qué ha aprendido usted de la vida?">¿Qué ha aprendido de la vida?</button>
+          <button class="chip-btn" type="button" data-q="Cuénteme, ¿qué tiene de especial el bolero?">¿Qué tiene de especial el bolero?</button>
+        </div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <textarea id="chatInput" rows="1" maxlength="2000" placeholder="Escríbele aquí…" aria-label="Tu mensaje para Don Ernesto"></textarea>
+          <button class="btn btn-solid" type="submit" id="chatSend">Enviar</button>
+        </form>
+        <p class="chat-note" id="chatNote">Don Ernesto conversa como anfitrión y amigo, no como profesional de salud — no sustituye ayuda médica, psicológica ni servicios de emergencia. Si estás en peligro, busca ayuda de inmediato.</p>
       </div>
     </div>
   </section>
@@ -626,8 +673,108 @@
       postcardText.textContent = moodNotes[btn.dataset.mood];
       postcardText.classList.remove('hint');
       postcardToSong.classList.toggle('hidden', btn.dataset.mood !== 'historia');
+      document.getElementById('postcardToChat').classList.remove('hidden');
+      window._chatMood = btn.textContent.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, '').trim();
     });
   });
+
+  // ---------- CONVERSA CON DON ERNESTO ----------
+  // La conversación se guarda solo en esta pestaña (sessionStorage) y se envía
+  // a /api/conversar (functions/api/conversar.js), donde vive la personalidad.
+  const CHAT_SALUDO = 'Pasa, siéntate, que el café está recién hecho. Aquí no hay prisa: cuéntame qué traes en el corazón, o pregúntame lo que quieras. A mis años, algo he aprendido de la vida.';
+  const MAX_CHAT_MENSAJES = 20;   // mensajes por visita (control de costos)
+  const chatLog = document.getElementById('chatLog');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = document.getElementById('chatSend');
+  const chatChips = document.getElementById('chatChips');
+  let chatHistory = [];
+  try { chatHistory = JSON.parse(sessionStorage.getItem('cdd_chat') || '[]'); } catch(e){ chatHistory = []; }
+  let chatOcupado = false;
+
+  function chatBurbuja(role, text, extraClass){
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + (role === 'assistant' ? 'de' : 'yo') + (extraClass ? ' ' + extraClass : '');
+    if(role === 'assistant'){
+      const who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = 'Don Ernesto';
+      div.appendChild(who);
+    }
+    const body = document.createElement('span');
+    body.textContent = text;
+    div.appendChild(body);
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return div;
+  }
+  function chatMensajesUsados(){ return chatHistory.filter(m => m.role === 'user').length; }
+  function chatRender(){
+    chatLog.innerHTML = '';
+    chatBurbuja('assistant', CHAT_SALUDO);
+    chatHistory.forEach(m => chatBurbuja(m.role, m.content));
+    chatChips.style.display = chatHistory.length ? 'none' : '';
+    chatLimite();
+  }
+  function chatLimite(){
+    const lleno = chatMensajesUsados() >= MAX_CHAT_MENSAJES;
+    chatInput.disabled = lleno;
+    chatSend.disabled = lleno || chatOcupado;
+    if(lleno) chatInput.placeholder = 'Por hoy ya conversamos bastante. Vuelve otro día, que aquí siempre hay una mesa para ti.';
+  }
+  function chatGuardar(){ try { sessionStorage.setItem('cdd_chat', JSON.stringify(chatHistory)); } catch(e){} }
+
+  async function chatEnviar(texto){
+    texto = (texto || '').trim();
+    if(!texto || chatOcupado || chatMensajesUsados() >= MAX_CHAT_MENSAJES) return;
+    chatOcupado = true;
+    chatChips.style.display = 'none';
+    chatHistory.push({ role:'user', content: texto });
+    chatBurbuja('user', texto);
+    chatInput.value = '';
+    chatInput.style.height = '';
+    chatLimite();
+    const pensando = chatBurbuja('assistant', 'Don Ernesto está pensando', 'pensando');
+    pensando.querySelector('span:last-child').classList.add('dots');
+    try{
+      // Si eligió un estado de ánimo arriba, se lo contamos a Don Ernesto en el primer mensaje.
+      const enviar = chatHistory.map((m, i) => (i === 0 && m.role === 'user' && window._chatMood)
+        ? { role:'user', content: '(Me siento: ' + window._chatMood + ') ' + m.content } : m);
+      const res = await fetch('/api/conversar', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ messages: enviar.slice(-20) })
+      });
+      const data = await res.json().catch(() => ({}));
+      if(!res.ok || !data.text) throw new Error(data.error || 'sin respuesta');
+      pensando.remove();
+      chatHistory.push({ role:'assistant', content: data.text });
+      chatBurbuja('assistant', data.text);
+      chatGuardar();
+    }catch(err){
+      pensando.remove();
+      chatHistory.pop(); // el mensaje no se respondió: lo devolvemos al cuadro de texto
+      chatLog.removeChild(chatLog.lastElementChild);
+      chatInput.value = texto;
+      chatBurbuja('assistant', 'Perdona, se me enfrió el café y no te escuché bien. ¿Me lo repites en un momento?');
+    }finally{
+      chatOcupado = false;
+      chatLimite();
+      chatInput.focus();
+    }
+  }
+
+  chatForm.addEventListener('submit', e => { e.preventDefault(); chatEnviar(chatInput.value); });
+  chatInput.addEventListener('keydown', e => {
+    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); chatEnviar(chatInput.value); }
+  });
+  chatInput.addEventListener('input', () => {
+    chatInput.style.height = 'auto';
+    chatInput.style.height = Math.min(chatInput.scrollHeight, 140) + 'px';
+  });
+  chatChips.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => chatEnviar(b.dataset.q)));
+  document.getElementById('postcardToChat').addEventListener('click', () => setTimeout(() => chatInput.focus(), 400));
+  chatRender();
 
   function handleSignup(e){
     e.preventDefault();

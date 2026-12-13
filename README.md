@@ -18,6 +18,7 @@ del universo *Boleros en la Sangre* (RocaVibes) y convertir tu propia historia e
 | **Música** | Muestra las canciones de las playlists de YouTube (una playlist = un álbum), con un buscador por momento o emoción. |
 | **Artistas** | Valery Luna, Trío Nostalgia y un lugar reservado para la próxima voz. |
 | **¿Cómo te sientes hoy?** | Eliges un estado de ánimo y Don Ernesto te responde. |
+| **Conversa con Don Ernesto** | Chat con Don Ernesto, un viejo sabio que escucha, aconseja en positivo, da ánimo y consuelo, y responde preguntas de los visitantes. |
 | **Tu Canción** | Cuentas tu historia, la IA escribe un borrador de bolero, lo ajustas y descargas o compartes por WhatsApp tu "Bolero Escrito". |
 | **Tienda / Club / Salón** | Fase 2: todavía en preparación ("Pronto"). |
 
@@ -29,6 +30,7 @@ del universo *Boleros en la Sangre* (RocaVibes) y convertir tu propia historia e
 index.html                 → Toda la página: diseño, textos y funcionamiento.
 hero-don-ernesto.png       → Imagen principal de Don Ernesto.
 functions/api/bolero.js    → Servidor: escribe los boleros con la IA de Claude (Anthropic).
+functions/api/conversar.js → Servidor: la conversación con Don Ernesto (IA de Claude).
 functions/api/youtube.js   → Servidor: lee las canciones de las playlists de YouTube.
 ```
 
@@ -57,7 +59,7 @@ Variables and secrets**, como tipo **Secret**:
 
 | Nombre | Para qué sirve | Dónde se crea |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Que Don Ernesto escriba los boleros. | console.anthropic.com |
+| `ANTHROPIC_API_KEY` | Que Don Ernesto escriba los boleros y converse con los visitantes. | console.anthropic.com |
 | `YOUTUBE_API_KEY` | Leer las canciones de YouTube. Restringida solo a *YouTube Data API v3*. | console.cloud.google.com → APIs & Services → Credentials |
 
 **Importante:**
@@ -87,6 +89,13 @@ Variables and secrets**, como tipo **Secret**:
 ### Cambiar la personalidad de Don Ernesto en "Tu Canción"
 
 Edita el texto `DON_ERNESTO_SYSTEM` en `functions/api/bolero.js`.
+
+### Cambiar cómo conversa Don Ernesto
+
+Edita el texto `DON_ERNESTO_CONVERSA` en `functions/api/conversar.js` (personalidad,
+largo de las respuestas, qué temas evita). El saludo inicial y las sugerencias rápidas
+están en `index.html` (busca `CHAT_SALUDO` y `chatChips`). Cada visitante puede enviar
+hasta `MAX_CHAT_MENSAJES` mensajes por visita (hoy: 20).
 
 ### Cambiar cuántos boleros puede pedir cada visitante
 
