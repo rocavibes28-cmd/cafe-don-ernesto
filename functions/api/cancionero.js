@@ -39,7 +39,7 @@ Decide si el texto se puede publicar. RECHAZA (aprobado = false) si contiene cua
 
 APRUEBA (aprobado = true) lo que sea propio de un bolero: amor, desamor, despedidas, nostalgia, extrañar a alguien, tristeza, duelo por un ser querido, besos, abrazos, pasión y ternura dichas con delicadeza, celebraciones, familia, recuerdos. La tristeza y el dolor no son motivo de rechazo. Un nombre de pila solo (por ejemplo "para María") está permitido.
 
-En "motivo" escribe una frase breve y amable en español, dirigida al autor, que explique la decisión (si se rechaza, qué debería cambiar, sin repetir las palabras ofensivas).`;
+En "motivo" escribe una o dos frases breves y amables (máximo 40 palabras) en español, dirigida al autor, que explique la decisión (si se rechaza, qué debería cambiar, sin repetir las palabras ofensivas).`;
 
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return sinBaseDeDatos();
@@ -194,6 +194,14 @@ async function borrar(body, env) {
 
 // ---------- Revisión automática con IA ----------
 
+// Acorta un texto sin dejar palabras cortadas: termina en la última frase completa.
+function recortarFrase(texto, max) {
+  if (texto.length <= max) return texto;
+  const corte = texto.slice(0, max);
+  const fin = Math.max(corte.lastIndexOf('. '), corte.lastIndexOf('.'));
+  return fin > 40 ? corte.slice(0, fin + 1) : corte.slice(0, corte.lastIndexOf(' ')) + '…';
+}
+
 async function revisarContenido(env, b) {
   if (!env.ANTHROPIC_API_KEY) return { ok: false };
   try {
@@ -247,7 +255,7 @@ async function revisarContenido(env, b) {
     return {
       ok: typeof veredicto.aprobado === 'boolean',
       aprobado: veredicto.aprobado === true,
-      motivo: String(veredicto.motivo || '').slice(0, 300),
+      motivo: recortarFrase(String(veredicto.motivo || ''), 600),
     };
   } catch (err) {
     console.error('Error en la revisión automática:', err);
